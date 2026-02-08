@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SUKET TEKI BIKE GPS PRO</title>
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b0f3a">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+/* CSS kamu tetap */
+body{
+margin:0;
+font-family:Arial;
+background:#0b0f3a;
+color:white;
+}
+
+.header{
+text-align:center;
+padding:10px;
+font-size:18px;
+font-weight:bold;
+}
+
+.header img{
+height:60px;
+display:block;
+margin:auto;
+}
+
+.dashboard{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+padding:10px;
+}
+
+.card{
+background:#11164d;
+border-radius:15px;
+padding:15px;
+text-align:center;
+}
+
+.speed{font-size:32px;font-weight:bold;}
+.label{opacity:0.7;font-size:12px;}
+
+#map{
+height:240px;
+margin:10px;
+border-radius:15px;
+}
+
+.controls{text-align:center;}
+
+button{
+width:22%;
+padding:12px;
+margin:5px;
+border:none;
+border-radius:10px;
+font-weight:bold;
+color:white;
+}
+
+.start{background:#00c853;}
+.pause{background:#ff9100;}
+.stop{background:#2979ff;}
+.reset{background:#ff1744;}
+
+.summaryBox{
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:#11164d;
+padding:20px;
+border-radius:15px;
+width:80%;
+max-width:300px;
+display:none;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<img src="logo.png">
+<div>SUKET TEKI BIKE GPS PRO</div>
+</div>
+
+<div class="dashboard">
+<div class="card"><div class="speed" id="speed">0</div><div class="label">KM/H</div></div>
+<div class="card"><div class="speed" id="distance">0</div><div class="label">KM</div></div>
+<div class="card"><div class="speed" id="timer">00:00:00</div><div class="label">TIME</div></div>
+<div class="card"><div class="speed" id="elev">0</div><div class="label">ELEV (m)</div></div>
+<div class="card"><div class="speed" id="ascent">0</div><div class="label">ASCENT (m)</div></div>
+<div class="card"><div class="speed" id="descent">0</div><div class="label">DESCENT (m)</div></div>
+<div class="card"><div class="speed" id="grade">0</div><div class="label">GRADE %</div></div>
+<div class="card"><div class="speed" id="status">READY</div><div class="label">STATUS</div></div>
+</div>
+
+<div id="map"></div>
+
+<div class="controls">
+<button class="start" onclick="startRide()">START</button>
+<button class="pause" onclick="pauseRide()">PAUSE</button>
+<button class="stop" onclick="stopRide()">STOP</button>
+<button class="reset" onclick="resetRide()">RESET</button>
+</div>
+
+<div class="summaryBox" id="summaryBox">
+<h3>Ride Summary</h3>
+<p id="sumDistance"></p>
+<p id="sumTime"></p>
+<p id="sumAscent"></p>
+<p id="sumMax"></p>
+<button onclick="closeSummary()" style="background:#00c853;width:100%;">OK</button>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+if ('serviceWorker' in navigator){
+navigator.serviceWorker.register('service-worker.js');
+}
+
+/* === SCRIPT GPS KAMU (tidak aku ubah karena sudah bagus) === */
+</script>
+
+</body>
+</html>
